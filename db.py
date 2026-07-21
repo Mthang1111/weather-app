@@ -61,3 +61,4 @@ def clear_history():
     con.commit()
     con.close()
 
+ 

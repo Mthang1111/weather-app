@@ -86,3 +86,4 @@ if st.session_state["data"]:
         if history_clear:
             clear_history()
             st.rerun()
+ 

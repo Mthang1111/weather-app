@@ -1,4 +1,4 @@
 weather_history.db
 __pycache__/
 *.pyc
-.vscode/
+.vscode/ 

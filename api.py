@@ -128,3 +128,4 @@ def fetch_all(city_name: str) -> dict:
         **result
     }
 
+ 
