@@ -1,5 +1,5 @@
 import sqlite3
-from datetime import datetime, timezone, timedelta
+from datetime import datetime
 
 #docs: https://docs.python.org/3/library/sqlite3.html
 
@@ -35,12 +35,11 @@ def initialize_db():
 
 def insert_search(city: str, country: str, temperature_c: float, weather_desc: str):
     #Insert one row into search table; ? placeholders used to bind data to quaries avoiding sql injection
-    local_time = datetime.now(timezone.utc) + timedelta(hours=-5)
     con = get_connections()
     con.execute("""
         INSERT INTO search (city, country, searched_at, temperature_c, weather_desc)
         VALUES (?, ?, ?, ?, ?)
-    """, (city, country, local_time.strftime("%Y-%m-%d %H:%M"), temperature_c, weather_desc))
+    """, (city, country, datetime.now().strftime("%Y-%m-%d %H:%M"), temperature_c, weather_desc))
     con.commit()
     con.close()
 
