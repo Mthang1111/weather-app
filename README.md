@@ -17,9 +17,9 @@ A weather forecast web app built with Python and Streamlit.
 - **Pandas**: data manipulation
 
 ## Project Structure
-- app.py: Streamlit/Web UI
-- api.py: Open-Meteo API requests and data parsing
-- db.py: SQLite database
+- **app.py**: Streamlit/Web UI
+- **api.py**: Open-Meteo API requests and data parsing
+- **db.py**: SQLite database
 
 ## Live Demo
 https://weather-app-n3jtvyjmwprjiyzfehw29f.streamlit.app/
