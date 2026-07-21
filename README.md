@@ -3,23 +3,23 @@
 A weather forecast web app built with Python and Streamlit.
 
 ## Features
-. Search any city in the world for live weather conditions
-. 7-day forecast with highest and lowest temperature of the day
-. Temperature trend chart
-. Search history saved to a local SQLite database
+- Search any city in the world for live weather conditions
+- 7-day forecast with highest and lowest temperature of the day
+- Temperature trend chart
+- Search history saved to a local SQLite database
 
 ## Tech Stack
-. **Python**: core language
-. **Streamlit**: web UI framework
-. **Open-Meteo API**: free weather and geocoding API that doesn't require API key
-. **SQLite**: lightweight local database to store search history
-. **Plotly**: interactive charts
-. **Pandas**: data manipulation
+- **Python**: core language
+- **Streamlit**: web UI framework
+- **Open-Meteo API**: free weather and geocoding API that doesn't require API key
+- **SQLite**: lightweight local database to store search history
+- **Plotly**: interactive charts
+- **Pandas**: data manipulation
 
 ## Project Structure
-. app.py: Streamlit/Web UI
-. api.py: Open-Meteo API requests and data parsing
-. db.py: SQLite database
+- app.py: Streamlit/Web UI
+- api.py: Open-Meteo API requests and data parsing
+- db.py: SQLite database
 
 ## Live Demo
 https://weather-app-n3jtvyjmwprjiyzfehw29f.streamlit.app/
