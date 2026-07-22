@@ -128,5 +128,3 @@ def fetch_all(city_name: str) -> dict:
         "country": location["country"],
         **result
     }
-
- 
