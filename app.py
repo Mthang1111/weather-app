@@ -5,6 +5,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
+import pytz
 from db import initialize_db, insert_search, get_history, clear_history
 
 st.set_page_config(
@@ -14,6 +15,7 @@ st.set_page_config(
 )
 
 initialize_db()
+timezone = st.selectbox("Select Your Timezone", options= pytz.common_timezones, index = pytz.common_timezones.index('US/Eastern'))
 
 city_input = st.text_input("Enter City Name")
 city_search = st.button("Search")
@@ -26,7 +28,7 @@ if city_search:
     try:
         data = fetch_all(city_input) 
         st.session_state["data"] = data
-        insert_search(data["city"], data["country"], data["temperature"], data["description"])
+        insert_search(data["city"], data["country"], data["temperature"], data["description"], timezone)
     except ValueError as e:
         st.error(str(e))
     except ConnectionError as e:

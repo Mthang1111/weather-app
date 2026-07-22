@@ -1,4 +1,5 @@
 import sqlite3
+import pytz
 from datetime import datetime
 
 #docs: https://docs.python.org/3/library/sqlite3.html
@@ -33,13 +34,14 @@ def initialize_db():
     con.commit()
     con.close()
 
-def insert_search(city: str, country: str, temperature_c: float, weather_desc: str):
+def insert_search(city: str, country: str, temperature_c: float, weather_desc: str, timezone = "US/Eastern"):
     #Insert one row into search table; ? placeholders used to bind data to quaries avoiding sql injection
+    local_time = datetime.now(pytz.timezone(timezone)).strftime("%Y-%m-%d %H:%M")
     con = get_connections()
     con.execute("""
         INSERT INTO search (city, country, searched_at, temperature_c, weather_desc)
         VALUES (?, ?, ?, ?, ?)
-    """, (city, country, datetime.now().strftime("%Y-%m-%d %H:%M"), temperature_c, weather_desc))
+    """, (city, country, local_time, temperature_c, weather_desc))
     con.commit()
     con.close()
 
