@@ -1,6 +1,7 @@
 import requests
 
 #docs: https://open-meteo.com/en/docs
+#docs: https://docs.python-requests.org/en/latest/user/quickstart/#
 
 geocodingUrl = "https://geocoding-api.open-meteo.com/v1/search"
 forecastUrl  = "https://api.open-meteo.com/v1/forecast"
