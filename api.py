@@ -73,10 +73,10 @@ def get_weather (latitude: float, longitude: float, timezone: str) -> dict:
             "latitude": latitude,
             "longitude": longitude,
             "timezone": timezone,
-            "current": "temperature_2m,windspeed_10m,weathercode",
+            "current": "temperature_2m,weathercode",
             "daily": "weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum",
             "forecast_days": 7,
-            "wind_speed_unit": "kmh"
+            "temperature_unit": "celsius"
         }, timeout=10)
         response.raise_for_status()
         data = response.json()
@@ -101,15 +101,14 @@ def parse_forecast(raw: dict) -> dict:
         day_desc, day_icon = WMO_codes.get(day_code,("N/A", "?"))
         forecast_days.append({
             "date": daily["time"][i],
-            "temp_max": daily["temperature_2m_max"][i],
-            "temp_min": daily["temperature_2m_min"][i],
-            "precipitation": daily["precipitation_sum"][i],
+            "temp_max": daily["temperature_2m_max"][i] or 0, #fallback to 0
+            "temp_min": daily["temperature_2m_min"][i] or 0,
+            "precipitation": daily["precipitation_sum"][i] or 0,
             "description" : day_desc, 
             "icon" : day_icon
         })
     return {
         "temperature": current["temperature_2m"],
-        "windspeed": current["windspeed_10m"],
         "description": current_description,
         "icon": current_icon,
         "forecast": forecast_days

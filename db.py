@@ -38,6 +38,23 @@ def insert_search(city: str, country: str, temperature_c: float, weather_desc: s
     #Insert one row into search table; ? placeholders used to bind data to quaries avoiding sql injection
     local_time = datetime.now(pytz.timezone(timezone)).strftime("%Y-%m-%d %H:%M")
     con = get_connections()
+
+    # Get latest search
+    last = con.execute("""
+        SELECT searched_at FROM search
+        WHERE city = ?
+        ORDER BY searched_at DESC LIMIT 1
+    """,(city,)).fetchone()
+
+    # Skip insert if search result too recent
+    if last: #only run if last return result
+        last_time = datetime.strptime(last["searched_at"],"%Y-%m-%d %H:%M")
+        diff = datetime.now(pytz.timezone(timezone)).replace(tzinfo=None) - last_time
+        if diff.total_seconds() < 180:
+            con.close()
+            return
+
+    # Insert if search insert isn't recent
     con.execute("""
         INSERT INTO search (city, country, searched_at, temperature_c, weather_desc)
         VALUES (?, ?, ?, ?, ?)
