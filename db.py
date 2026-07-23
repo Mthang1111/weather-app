@@ -79,5 +79,4 @@ def clear_history():
     con.execute("DELETE FROM search")
     con.commit()
     con.close()
-
  
