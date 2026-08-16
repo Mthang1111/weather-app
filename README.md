@@ -24,7 +24,7 @@ A weather forecast web app built with Python and Streamlit.
 - **api.py**: Open-Meteo API requests and data parsing
 - **db.py**: SQLite database
 
-## Live Demo (History is stored as UTC)
+## Live Demo (History is stored as the timezone you chose upon calling the API) 
 https://weather-app-n3jtvyjmwprjiyzfehw29f.streamlit.app/
 
 ## Local Deploy
