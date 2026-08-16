@@ -2,6 +2,9 @@
 
 A weather forecast web app built with Python and Streamlit.
 
+![Weather view](screenshots/WeatherAppScreenshot.png)
+
+
 ## Features
 - Search any city in the world for live weather conditions
 - 7-day forecast with highest and lowest temperature of the day
